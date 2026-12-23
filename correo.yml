@@ -1,0 +1,24 @@
+---
+- name: enviar correo desde AAP
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    smtp_host: smtp.gmail.com
+    smtp_port: 587
+    smtp_user: fsandoval@invoke.cl
+
+  tasks:
+    - name: Enviar correo
+      community.general.mail:
+        host: "{{ smtp_host }}"
+        port: "{{ smtp_port }}"
+        secure: starttls
+        username: "{{ smtp_user }}"
+        password: "{{ smtp_pass }}"
+        sender: "{{ smtp_user }}"
+        to: "{{ smtp_user }}"
+        subject: "prueba desde AAP"
+        body: |
+          hola, este correo lo envio Ansible Automation Platform
