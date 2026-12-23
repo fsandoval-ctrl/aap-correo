@@ -1,0 +1,15 @@
+---
+- name: GitHub a AAP
+  hosts: all
+  sources:
+    - ansible.eda.webhook:
+        host: 0.0.0.0
+        port: 5000
+
+  rules:
+    - name: Commit con hola
+      condition: event.payload.head_commit.message is search("hola", ignorecase=true)
+      action:
+        run_job_template:
+          name: Enviar correo
+          organization: Default
